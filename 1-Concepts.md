@@ -14,7 +14,7 @@ Field of Application
 
 Conventional vocoding techniques try to maximize speech quality while minimizing bandwidth consumption, taking account of low SNR scenarios (e.g. talking over phone).
 
-These are **not** what LLSM is designed for. Instead, LLSM targets at Artistic Speech Synthesis and Singing Voice Synthesis, where bandwidth, noise and distortion are typically not an issue.
+These are **not** what LLSM is designed for. Instead, LLSM targets at Artistic Speech Synthesis and Singing Voice Synthesis, where bandwidth, noise and distortion are typically not an issue. In other words, we're willing to sacrifice some bandwidth in exchange for more detailed modelling and we don't need to care about low SNR.
 
 What can we do with *libllsm*?
 ---
