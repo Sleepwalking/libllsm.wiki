@@ -9,6 +9,13 @@ This is usually not what we want to hear. We hope to modify only certain aspects
 
 Note that *libllsm* is not a lossless vocoder, which means after converting LLSM parameters back to waveform, the result won't be exactly same as the waveform from which parameters were derived. However, you can hardly hear the difference.
 
+Field of Application
+---
+
+Conventional vocoding techniques try to maximize speech quality while minimizing bandwidth consumption, taking account of low SNR scenarios (e.g. talking over phone).
+
+These are **not** what LLSM is designed for. Instead, LLSM targets at Artistic Speech Synthesis and Singing Voice Synthesis, where bandwidth, noise and distortion are typically not an issue.
+
 What can we do with *libllsm*?
 ---
 
