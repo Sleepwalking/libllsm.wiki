@@ -20,4 +20,4 @@ LLSM offers you the possibility to control the frequency, amplitude and phase of
 Why Low Level
 ---
 
-You may notice the above modifications are quite fundamental and have lots of things to do with signals - this is why I name it **Low Level** Speech Model. In essence, **the whole mean of LLSM is to parameterize speech which as little quality loss as possible, but actually not necessarily making it easy to be modified**.
+You may notice the above modifications are quite fundamental and have lots of things to do with signals - this is why I name it **Low Level** Speech Model. In essence, **the whole meaning of LLSM is to parameterize speech which as little quality loss as possible, but actually not necessarily making it easy to be modified**.
