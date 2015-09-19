@@ -65,3 +65,20 @@ typedef struct {
 `llsm_sinparam` contains parameters for a sinusoidal model. Actually it's a quasiharmonic model because the second dimension of `freq`, `ampl` and `phse` is binded to harmonics of corresponding indices. For example, `freq[n][5]` is always the frequency of the sixth (it starts with zero) harmonic no matter what n is.
 
 `nfrm` specifies the size of the first dimension of those three matrices; `nhar` is the size of the second dimension.
+
+llsm_conf
+---
+```c
+typedef struct {
+  int nfrm;             // number of frames
+  int nhop;             // hop size in samples
+  int nhar;             // number of harmonics
+  int nhare;            // number of harmonics for noise energy
+  int nnos;             // size of noise spectrum
+  FP_TYPE mvf;          // maximum voiced frequency
+  FP_TYPE nosf;         // upper bound of noise frequency
+  FP_TYPE noswrap;      // wrapping factor for noise spectrum
+} llsm_conf;
+```
+
+`llsm_conf` are configurations for (or properties of) `llsm`. Note how `llsm_conf` is different from `llsm_parameters` - the former serves for the model while the later serves for analysis-synthesis process.
