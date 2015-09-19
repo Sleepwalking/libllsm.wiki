@@ -47,4 +47,21 @@ typedef struct {
 
 `llsm` is the main structure which holds the LLSM model parameters. Each `llsm` object describe a whole speech utterance (it actually can be arbitrarily long, if you want).
 
-LLSM analyzes speech into a chain of overlapping frames, each lasts a few milliseconds and contains a set of time-local parameters which only describe signals around the frame. Thus, all `FP_TYPE*` parameters (e.g. `f0`, `emin`) can be simply indexed by number of frame along time. For `FP_TYPE**` (e.g. `noise`), unless otherwise specified, the first dimension is time (in frames), and the second dimension holds a set of parameters on the frame.
+LLSM analyzes speech into a chain of overlapping frames, each lasts a few milliseconds and contains a set of time-local parameters which only describe signals around the frame. Thus, all `FP_TYPE*` parameters (e.g. `f0`, `emin`) can be simply indexed by number of frame along time. For `FP_TYPE**` (e.g. `noise`), unless otherwise specified, the first dimension is time (in frames), and the second dimension holds a set of parameters on some particular frame.
+
+llsm_sinparam
+---
+
+```c
+typedef struct {
+  FP_TYPE** freq; // Hz
+  FP_TYPE** ampl; // linear
+  FP_TYPE** phse; // rad
+  int nfrm;
+  int nhar;
+} llsm_sinparam;
+```
+
+`llsm_sinparam` contains parameters for a sinusoidal model. Actually it's a quasiharmonic model because the second dimension of `freq`, `ampl` and `phse` is binded to harmonics of corresponding indices. For example, `freq[n][5]` is always the frequency of the sixth (it starts with zero) harmonic no matter what n is.
+
+`nfrm` specifies the size of the first dimension of those three matrices; `nhar` is the size of the second dimension.
