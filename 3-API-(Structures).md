@@ -1,5 +1,4 @@
-Floating Point Type
----
+###Floating Point Type
 
 ```c
 #define FP_TYPE double
@@ -7,8 +6,7 @@ Floating Point Type
 
 All floating point numbers are defined through macro `FP_TYPE` so it's possible to switch between double and single precision. However we haven't tested the library on single float yet, and one known problem is that `external/fftsg_h.c` uses double precision only. So you may have to do a few adaptions to use single float.
 
-llsm_parameters
----
+###llsm_parameters
 
 ```c
 typedef struct {
@@ -31,8 +29,7 @@ typedef struct {
 
 Those members begin with `a_` are analysis settings; those with `s_` are synthesis settings.
 
-llsm
----
+###llsm
 
 ```c
 typedef struct {
@@ -49,8 +46,7 @@ typedef struct {
 
 LLSM analyzes speech into a list of overlapping frames, each lasts a few milliseconds and contains a set of time-local parameters which only describe signals around the frame. Thus, all `FP_TYPE*` parameters (e.g. `f0`, `emin`) can be simply **indexed by number of frame along time**. For `FP_TYPE**` (e.g. `noise`), unless otherwise specified, **the first dimension is time (in frames), and the second dimension holds a set of parameters on some particular frame**.
 
-llsm_sinparam
----
+###llsm_sinparam
 
 ```c
 typedef struct {
@@ -66,8 +62,8 @@ typedef struct {
 
 `nfrm` specifies the size of the first dimension of those three matrices; `nhar` is the size of the second dimension.
 
-llsm_conf
----
+###llsm_conf
+
 ```c
 typedef struct {
   int nfrm;             // number of frames
