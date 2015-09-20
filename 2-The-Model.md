@@ -6,7 +6,8 @@ Similar to other Sinusoid+Noise-based speech models, LLSM describes speech as th
 1. sinusoidal (quasiharmonic) and periodic component for voicing parts;
 2. noisy and stochastic component for unvoiced parts (e.g. unvoiced consonants) and breath sounds accompanying the voiced speech;
 
-Differences from other models emerge when we go into details.
+Prof. Xavier Serra's and Prof. Yannis Stylianou's papers (see works cited in readme) did a good job on setting up the above framework.  
+Differences between LLSM and other models emerge when we go into details.
 
 ###1. The Sinusoidal Component
 
@@ -18,4 +19,5 @@ Aperiodic signals such as unvoiced consonants (think of plosives `/b/` `/p/` `/t
 
 LLSM models the noise using its spectral envelope. But storing it in full-resolution would be space consuming - say we're using 1024-point STFT and each spectral envelope would then take 512 numbers. To alleviate this issue, LLSM subsamples the spectral envelope on an auditory scale, which is obtained by increasing the wrapping factor of mel-frequency scale. This does introduce a quality loss, but the adoption of an auditory scale reduces the loss to an acceptable extent.
 
-Finally, the energy variation of turbulent noise is also modeled as sinusoids since it's also quasiharmonic. The difference is that only 3 to 5 harmonics would suffice and there's no need to model the noise here. Note that noise energy has a large DC offset for which sinusoidal model won't work. So we need to track down this DC separately.
+Finally, the energy variation of turbulent noise is also modeled as sinusoids since it's also quasiharmonic. The difference is that only 3 to 5 harmonics would suffice and there's no need to model the noise here. Note that noise energy has a large DC offset for which sinusoidal model won't work. So we need to track down this DC separately.  
+Credit for turbulent noise modeling goes to Yannis Pantazis' work (see works cited in readme).
