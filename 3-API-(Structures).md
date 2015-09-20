@@ -62,6 +62,8 @@ typedef struct {
 
 `nfrm` specifies the size of the first dimension of those three matrices; `nhar` is the size of the second dimension.
 
+Phase is handled with special care. The phase of the 1st harmonic, or fundamental, is rotated to zero and all harmonics above are rotated accordingly to synchronize with the fundamental. Finally what we get are the relative phase differences between the fundamental and each harmonic.
+
 ###llsm_conf
 
 ```c
