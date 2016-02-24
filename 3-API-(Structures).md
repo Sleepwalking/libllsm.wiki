@@ -15,7 +15,7 @@ typedef struct {
   int a_nhar;           // number of harmonics
   int a_nhare;          // number of harmonics for noise energy
   int a_nnos;           // size of noise spectrum
-  FP_TYPE a_noswrap;    // wrapping factor for noise spectrum
+  FP_TYPE a_noswrap;    // warpping factor for noise spectrum
   FP_TYPE a_tfft;       // size of transformation in seconds
   FP_TYPE a_rwin;       // ratio of analysis window length to period
   FP_TYPE a_mvf;        // maximum voiced frequency
@@ -26,6 +26,8 @@ typedef struct {
 ```
 
 `llsm_parameters` contains configurations for the vocoder. It is passed into both analysis and synthesis functions to control many details in the whole operation.
+
+Note: 'wrap' as in `a_noswrap` is a typo which should be 'warp'. But for backward compatibility we have to leave it uncorrected. Or, you may understand it as a wrapping function mapping warped frequency to Hertz.
 
 Those members begin with `a_` are analysis settings; those with `s_` are synthesis settings.
 
